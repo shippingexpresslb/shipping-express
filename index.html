@@ -10,21 +10,21 @@ body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#172033}
 header{background:#102b50;color:white;text-align:center;padding:25px 12px}
 header h1{margin:0;font-size:29px}
 nav{background:white;padding:14px;text-align:center;position:sticky;top:0}
-nav a{color:#102b50;text-decoration:none;margin:0 9px;font-weight:bold}
+nav a{color:#102b50;text-decoration:none;margin:8px;font-weight:bold}
 .hero{text-align:center;background:#e5efff;padding:35px 15px}
 .hero h2{color:#102b50}
-button{background:#e99b22;color:white;border:0;padding:11px 17px;border-radius:6px;font-weight:bold;cursor:pointer}
+button{background:#e99b22;color:white;border:0;padding:11px 17px;border-radius:6px;font-weight:bold;cursor:pointer;margin:3px}
 section{max-width:950px;margin:auto;padding:22px 14px}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
 .card,.panel{background:white;padding:17px;border-radius:10px;box-shadow:0 2px 8px #ddd}
 .card{text-align:center}
 .card h3{color:#102b50}
 .price{font-size:20px;font-weight:bold;color:#147a49}
-.cart-item{background:white;padding:13px;margin:10px 0;border-radius:8px;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.cart-item button{padding:7px 11px}
 input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:6px}
+.cart-item{background:white;padding:13px;margin:10px 0;border-radius:8px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 .total{font-size:21px;font-weight:bold;color:#102b50}
 .small{font-size:13px;color:#666}
+.summary-line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}
 footer{background:#102b50;color:white;text-align:center;padding:25px}
 </style>
 </head>
@@ -45,7 +45,7 @@ footer{background:#102b50;color:white;text-align:center;padding:25px}
 
 <div class="hero" id="home">
 <h2>Shop the World. We Deliver to Lebanon.</h2>
-<p>Order from your favourite international stores.</p>
+<p>Shop from your favourite international stores.</p>
 <a href="#request"><button>Request a Product</button></a>
 </div>
 
@@ -66,30 +66,30 @@ footer{background:#102b50;color:white;text-align:center;padding:25px}
 
 <div class="card">
 <h3>Wireless Headphones</h3>
-<p>Electronics</p>
+<p>Electronics - Amazon</p>
 <p class="price">$25.00</p>
-<button onclick="addProduct('Wireless Headphones',25,'Demo')">Add to Cart</button>
+<button onclick="addProduct('Wireless Headphones',25,'Amazon')">Add to Cart</button>
 </div>
 
 <div class="card">
 <h3>Smart Watch</h3>
-<p>Electronics</p>
+<p>Electronics - Amazon</p>
 <p class="price">$35.00</p>
-<button onclick="addProduct('Smart Watch',35,'Demo')">Add to Cart</button>
+<button onclick="addProduct('Smart Watch',35,'Amazon')">Add to Cart</button>
 </div>
 
 <div class="card">
 <h3>Fashion Bag</h3>
-<p>Fashion</p>
+<p>Fashion - SHEIN</p>
 <p class="price">$20.00</p>
-<button onclick="addProduct('Fashion Bag',20,'Demo')">Add to Cart</button>
+<button onclick="addProduct('Fashion Bag',20,'SHEIN')">Add to Cart</button>
 </div>
 
 <div class="card">
 <h3>Home Accessories</h3>
-<p>Home & Kitchen</p>
+<p>Home & Kitchen - AliExpress</p>
 <p class="price">$15.00</p>
-<button onclick="addProduct('Home Accessories',15,'Demo')">Add to Cart</button>
+<button onclick="addProduct('Home Accessories',15,'AliExpress')">Add to Cart</button>
 </div>
 
 </div>
@@ -116,7 +116,7 @@ footer{background:#102b50;color:white;text-align:center;padding:25px}
 <label>Product Link</label>
 <input id="productLink" type="url" placeholder="Paste product URL" required>
 
-<label>Estimated Product Price (USD)</label>
+<label>Product Price (USD)</label>
 <input id="productPrice" type="number" min="0.01" step="0.01" placeholder="Example: 25" required>
 
 <button type="submit">Add Product to Cart</button>
@@ -127,9 +127,27 @@ footer{background:#102b50;color:white;text-align:center;padding:25px}
 <section id="cart">
 <h2>My Shopping Cart 🛒</h2>
 <div id="cartItems"></div>
+
 <div class="panel">
-<p class="total">Subtotal: $<span id="cartTotal">0.00</span></p>
-<p class="small">Shipping and customs charges are not included.</p>
+<h3>Order Summary</h3>
+<div class="summary-line">
+<span>Product Subtotal</span>
+<strong>$<span id="cartSubtotal">0.00</span></strong>
+</div>
+<div class="summary-line">
+<span>SHEIN Shipping (10%)</span>
+<strong>$<span id="sheinShipping">0.00</span></strong>
+</div>
+<div class="summary-line">
+<span>Other Stores Shipping (25%)</span>
+<strong>$<span id="otherShipping">0.00</span></strong>
+</div>
+<div class="summary-line total">
+<span>Grand Total</span>
+<strong>$<span id="grandTotal">0.00</span></strong>
+</div>
+<p class="small">Shipping is calculated as a percentage of the product subtotal for each store. These are estimates; customs and other charges are not included.</p>
+
 <button onclick="clearCart()">Clear Cart</button>
 <button onclick="checkout()">Continue to Order Request</button>
 </div>
@@ -138,7 +156,7 @@ footer{background:#102b50;color:white;text-align:center;padding:25px}
 <footer>
 <h3>SHIPPING EXPRESS</h3>
 <p>International Shopping Marketplace for Lebanon</p>
-<p>Amazon | eBay | AliExpress | SHEIN</p>
+<p>Shop Worldwide. Delivered to Your Door.</p>
 </footer>
 
 <script>
@@ -156,12 +174,16 @@ function saveCart() {
 }
 
 function addProduct(name,price,store,link='') {
-  let existing = cart.find(item => item.name === name && item.store === store && item.link === link);
+  let existing = cart.find(item =>
+    item.name === name && item.store === store && item.link === link
+  );
+
   if(existing) {
     existing.qty++;
   } else {
     cart.push({name,price,store,link,qty:1});
   }
+
   saveCart();
   alert('Product added to your cart!');
 }
@@ -214,15 +236,24 @@ function clearCart() {
 
 function renderCart() {
   let container = document.getElementById('cartItems');
-  let total = 0;
+  let subtotal = 0;
+  let sheinSubtotal = 0;
+  let otherSubtotal = 0;
   let count = 0;
 
   container.innerHTML = '';
 
   cart.forEach((item,index) => {
-    let lineTotal = item.price * item.qty;
-    total += lineTotal;
-    count += item.qty;
+    let lineTotal = Number(item.price) * Number(item.qty);
+
+    subtotal += lineTotal;
+    count += Number(item.qty);
+
+    if(String(item.store).toUpperCase() === 'SHEIN') {
+      sheinSubtotal += lineTotal;
+    } else {
+      otherSubtotal += lineTotal;
+    }
 
     let div = document.createElement('div');
     div.className = 'cart-item';
@@ -230,11 +261,15 @@ function renderCart() {
     let info = document.createElement('div');
     let title = document.createElement('strong');
     title.textContent = item.name;
+
     let details = document.createElement('p');
-    details.textContent = item.store + ' | $' + item.price.toFixed(2) + ' each';
+    details.textContent = item.store + ' | $' +
+      Number(item.price).toFixed(2) + ' each';
+
     info.append(title,details);
 
     let controls = document.createElement('div');
+
     let minus = document.createElement('button');
     minus.textContent = '-';
     minus.onclick = () => changeQty(index,-1);
@@ -259,7 +294,14 @@ function renderCart() {
     container.textContent = 'Your cart is empty. Start shopping!';
   }
 
-  document.getElementById('cartTotal').textContent = total.toFixed(2);
+  let sheinFee = sheinSubtotal * 0.10;
+  let otherFee = otherSubtotal * 0.25;
+  let grandTotal = subtotal + sheinFee + otherFee;
+
+  document.getElementById('cartSubtotal').textContent = subtotal.toFixed(2);
+  document.getElementById('sheinShipping').textContent = sheinFee.toFixed(2);
+  document.getElementById('otherShipping').textContent = otherFee.toFixed(2);
+  document.getElementById('grandTotal').textContent = grandTotal.toFixed(2);
   document.getElementById('cartCount').textContent = count;
 }
 
@@ -269,7 +311,9 @@ function checkout() {
     return;
   }
 
-  alert('Your cart is ready. This is a demo only. No order has been sent and no payment has been collected.');
+  alert('Your estimated total is $' +
+    document.getElementById('grandTotal').textContent +
+    '. This is a demo only. No order has been sent and no payment has been collected.');
 }
 
 renderCart();
